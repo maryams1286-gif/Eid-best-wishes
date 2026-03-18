@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eid Mubarak 🌙</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #04141f 0%, #0b2b3a 45%, #123c4f 100%);
+      color: white;
+      position: relative;
+    }
+
+    /* Animated background glow */
+    body.glow {
+      animation: bodyGlow 1.5s ease;
+    }
+
+    @keyframes bodyGlow {
+      0% { filter: brightness(1); }
+      50% { filter: brightness(1.2) drop-shadow(0 0 20px rgba(255, 215, 0, 0.4)); }
+      100% { filter: brightness(1); }
+    }
+
+    /* Stars */
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2.5s infinite alternate;
+      opacity: 0.8;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(1); }
+      to { opacity: 1; transform: scale(1.8); }
+    }
+
+    /* Moon */
+    .moon {
+      position: fixed;
+      top: 50px;
+      right: 60px;
+      width: 110px;
+      height: 110px;
+      background: #f8f4d1;
+      border-radius: 50%;
+      box-shadow: 0 0 35px rgba(255, 240, 180, 0.8);
+      z-index: 1;
+      animation: moonGlow 4s infinite ease-in-out;
+    }
+
+    .moon::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: 28px;
+      width: 95px;
+      height: 95px;
+      background: #0b2b3a;
+      border-radius: 50%;
+    }
+
+    @keyframes moonGlow {
+      0%, 100% { box-shadow: 0 0 25px rgba(255, 240, 180, 0.5); }
+      50% { box-shadow: 0 0 50px rgba(255, 240, 180, 0.9); }
+    }
+
+    /* Lanterns */
+    .lantern {
+      position: fixed;
+      top: 0;
+      width: 34px;
+      height: 78px;
+      background: linear-gradient(180deg, #ffd700, #ffb300);
+      border-radius: 12px;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.7);
+      z-index: 1;
+      animation: swing 3s ease-in-out infinite alternate;
+    }
+
+    .lantern::before {
+      content: "";
+      position: absolute;
+      top: -28px;
+      left: 15px;
+      width: 4px;
+      height: 28px;
+      background: #ddd;
+    }
+
+    .lantern.left { left: 30px; }
+    .lantern.right { right: 30px; animation-delay: 1s; }
+
+    @keyframes swing {
+      from { transform: rotate(-5deg); }
+      to { transform: rotate(5deg); }
+    }
+
+    /* Sections */
+    .section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 90px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 35px 22px;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.35);
+      animation: fadeUp 1.3s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(35px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      color: #ffd700;
+      margin-bottom: 15px;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.45);
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    p {
+      font-size: clamp(1rem, 2.4vw, 1.2rem);
+      line-height: 1.9;
+      color: #f3f7fa;
+      margin-bottom: 14px;
+    }
+
+    .highlight {
+      color: #ffeaa7;
+    }
+
+    .dua {
+      color: #d6fff0;
+      font-style: italic;
+    }
+
+    /* Surprise Buttons Grid */
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    .surprise-btn {
+      padding: 14px 16px;
+      border: none;
+      border-radius: 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #083a3a;
+      background: linear-gradient(45deg, #ffd700, #ffb703);
+      box-shadow: 0 0 14px rgba(255, 215, 0, 0.35);
+      transition: 0.3s ease;
+    }
+
+    .surprise-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 0 22px rgba(255, 215, 0, 0.6);
+    }
+
+    /* Popup */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .popup-overlay.active {
+      display: flex;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .popup-card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.25);
+      animation: popupScale 0.5s ease;
+      overflow: hidden;
+    }
+
+    @keyframes popupScale {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Gift box */
+    .gift-box {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 18px;
+      position: relative;
+      animation: popGift 0.6s ease;
+    }
+
+    @keyframes popGift {
+      0% { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .gift-base {
+      width: 90px;
+      height: 60px;
+      background: linear-gradient(45deg, #ff4d6d, #ff758f);
+      border-radius: 10px;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      box-shadow: 0 0 16px rgba(255, 117, 143, 0.4);
+    }
+
+    .gift-lid {
+      width: 100px;
+      height: 24px;
+      background: linear-gradient(45deg, #ff6b81, #ff8fa3);
+      border-radius: 10px;
+      position: absolute;
+      top: 8px;
+      left: -5px;
+      transform-origin: left bottom;
+      animation: lidOpen 0.9s ease forwards;
+      box-shadow: 0 0 16px rgba(255, 117, 143, 0.3);
+    }
+
+    @keyframes lidOpen {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-35deg) translate(-8px, -6px); }
+    }
+
+    .ribbon-v, .ribbon-h {
+      position: absolute;
+      background: #ffd700;
+    }
+
+    .ribbon-v {
+      width: 12px;
+      height: 90px;
+      left: 39px;
+      top: 0;
+      border-radius: 8px;
+    }
+
+    .ribbon-h {
+      width: 100px;
+      height: 12px;
+      left: -5px;
+      top: 34px;
+      border-radius: 8px;
+    }
+
+    .popup-moon {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      animation: pulseMoon 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseMoon {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .popup-title {
+      font-size: 1.5rem;
+      color: #ffd700;
+      margin-bottom: 10px;
+    }
+
+    .popup-text {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      border: none;
+      background: linear-gradient(45deg, #ffd700, #ffb703);
+      color: #073b3a;
+      font-weight: bold;
+      padding: 10px 22px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Sparkles burst */
+    .burst {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .spark {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff6b7, #ffd700);
+      animation: burstAnim 1.4s ease-out forwards;
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+    }
+
+    @keyframes burstAnim {
+      0% {
+        transform: translate(0, 0) scale(0.4);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--x), var(--y)) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* Ending Message */
+    .ending-message {
+      font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+      color: #fff6c7;
+      line-height: 2;
+    }
+
+    /* Small decorative floating sparkles */
+    .float-sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff4a8;
+      opacity: 0.8;
+      z-index: 1;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(110vh) scale(0.5);
+        opacity: 0;
+      }
+      15% { opacity: 1; }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .moon {
+        width: 80px;
+        height: 80px;
+        top: 25px;
+        right: 20px;
+      }
+
+      .moon::before {
+        width: 68px;
+        height: 68px;
+        top: 7px;
+        left: 18px;
+      }
+
+      .lantern {
+        width: 24px;
+        height: 58px;
+      }
+
+      .lantern::before {
+        left: 10px;
+      }
+
+      .lantern.left { left: 10px; }
+      .lantern.right { right: 10px; }
+
+      .section {
+        padding: 80px 14px;
+      }
+
+      .card {
+        padding: 24px 16px;
+      }
+
+      .button-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Background -->
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+  <div class="lantern left"></div>
+  <div class="lantern right"></div>
+
+  <!-- Spark Burst Layer -->
+  <div class="burst" id="burst"></div>
+
+  <!-- Section 1: Hero -->
+  <section class="section">
+    <div class="card">
+      <h1>Eid Mubarak 🌙✨</h1>
+      <h2>To <span class="highlight">My Special Person</span> 💚</h2>
+      <p>
+        Wishing you a joyful and blessed Eid filled with happiness, smiles,
+        love, peace, and beautiful memories that stay forever. 💌
+      </p>
+      <p>
+        May this special day bring light to your heart and endless barakah to your life. ✨
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 2: Wishes -->
+  <section class="section">
+    <div class="card">
+      <h2>Sweet Eid Wishes 💖</h2>
+      <p>
+        May your Eid be as beautiful as the moonlight, as peaceful as a blessed prayer,
+        and as magical as the stars shining in the night sky. 🌙✨
+      </p>
+      <p>
+        May every smile you share return to you as happiness, and may every prayer you make
+        be accepted with mercy and love. 🤍
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 3: Dua -->
+  <section class="section">
+    <div class="card">
+      <h2>Special Dua 🤲</h2>
+      <p class="dua">
+        May Allah accept your prayers, forgive your sins, bless your heart with peace,
+        your home with happiness, and your life with countless blessings this Eid and always. Ameen. 🌙🤲
+      </p>
+      <p class="dua">
+        May your days remain bright, your nights stay peaceful, and your soul always be close to Allah. ✨
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 4: Surprise Buttons -->
+  <section class="section">
+    <div class="card">
+      <h2>A Little Eid Surprise For You 🎁</h2>
+      <p>Tap any special button below for a magical Eid gift ✨</p>
+
+      <div class="button-grid">
+        <button class="surprise-btn" onclick="openSurprise(0)">🎁 Open Eid Gift</button>
+        <button class="surprise-btn" onclick="openSurprise(1)">🌙 Special Eid Surprise</button>
+        <button class="surprise-btn" onclick="openSurprise(2)">✨ Tap for a Blessing</button>
+        <button class="surprise-btn" onclick="openSurprise(3)">💚 Your Eid Gift</button>
+        <button class="surprise-btn" onclick="openSurprise(4)">🎀 Open My Eid Wish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Ending -->
+  <section class="section">
+    <div class="card">
+      <h2>Ending Message ✨</h2>
+      <p class="ending-message">
+        And at the end of this little Eid wish, I pray that your life stays as beautiful as your heart,
+        as peaceful as this blessed night, and as bright as the Eid moon. Eid Mubarak once again 🌙💚🤲
+      </p>
+    </div>
+  </section>
+
+  <!-- Popup -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-card">
+      <div class="gift-box">
+        <div class="gift-lid"></div>
+        <div class="gift-base"></div>
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+      </div>
+
+      <div class="popup-moon">🌙</div>
+      <div class="popup-title" id="popupTitle">A Special Eid Gift</div>
+      <div class="popup-text" id="popupText">
+        Eid Mubarak! May Allah fill your heart with peace, your life with happiness,
+        and your days with countless blessings. ✨🤲
+      </div>
+      <button class="close-btn" onclick="closePopup()">❌ Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Create stars
+    const starsContainer = document.getElementById("stars");
+    for (let i = 0; i < 90; i++) {
+      const star = document.createElement("div");
+      star.classList.add("star");
+      star.style.top = Math.random() * 100 + "%";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.animationDuration = (1 + Math.random() * 3) + "s";
+      star.style.opacity = Math.random();
+      starsContainer.appendChild(star);
+    }
+
+    // Floating sparkles
+    for (let i = 0; i < 22; i++) {
+      const sparkle = document.createElement("div");
+      sparkle.classList.add("float-sparkle");
+      sparkle.style.left = Math.random() * 100 + "vw";
+      sparkle.style.animationDuration = (5 + Math.random() * 5) + "s";
+      sparkle.style.animationDelay = (Math.random() * 6) + "s";
+      document.body.appendChild(sparkle);
+    }
+
+    const surprises = [
+      {
+        title: "🎁 Open Eid Gift",
+        text: "A little Eid gift full of duas, happiness, moonlight, and warm wishes just for you. May your Eid be magical and blessed always. 🌙✨🤲"
+      },
+      {
+        title: "🌙 Special Eid Surprise",
+        text: "Like the glowing Eid moon, may your life shine with peace, beauty, and barakah. You are truly special and always remembered in prayers. 💚"
+      },
+      {
+        title: "✨ Tap for a Blessing",
+        text: "May Allah bless your heart with peace, your home with happiness, and your life with endless mercy and success. Ameen. ✨🤍"
+      },
+      {
+        title: "💚 Your Eid Gift",
+        text: "This little Eid surprise carries love, prayers, smiles, and warm wishes made especially for you. May your joy never fade. 🌸🌙"
+      },
+      {
+        title: "🎀 Open My Eid Wish",
+        text: "My sweetest Eid wish for you is a life filled with happiness, a heart filled with faith, and days filled with Allah’s blessings. Eid Mubarak 💖🤲"
+      }
+    ];
+
+    const popupOverlay = document.getElementById("popupOverlay");
+    const popupTitle = document.getElementById("popupTitle");
+    const popupText = document.getElementById("popupText");
+    const burst = document.getElementById("burst");
+
+    function openSurprise(index) {
+      popupTitle.textContent = surprises[index].title;
+      popupText.textContent = surprises[index].text;
+
+      // Show popup
+      popupOverlay.classList.add("active");
+
+      // Background glow
+      document.body.classList.add("glow");
+      setTimeout(() => {
+        document.body.classList.remove("glow");
+      }, 1500);
+
+      // Spark burst
+      createBurst();
+    }
+
+    function closePopup() {
+      popupOverlay.classList.remove("active");
+    }
+
+    function createBurst() {
+      burst.innerHTML = "";
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+
+      for (let i = 0; i < 35; i++) {
+        const spark = document.createElement("div");
+        spark.classList.add("spark");
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 80 + Math.random() * 180;
+        const x = Math.cos(angle) * distance + "px";
+        const y = Math.sin(angle) * distance + "px";
+
+        spark.style.left = centerX + "px";
+        spark.style.top = centerY + "px";
+        spark.style.setProperty("--x", x);
+        spark.style.setProperty("--y", y);
+
+        burst.appendChild(spark);
+      }
+
+      setTimeout(() => {
+        burst.innerHTML = "";
+      }, 1500);
+    }
+
+    // Close popup if clicked outside
+    popupOverlay.addEventListener("click", function(e) {
+      if (e.target === popupOverlay) {
+        closePopup();
+      }
+    });
+  </script>
+</body>
+</html>
